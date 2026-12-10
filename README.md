@@ -5,51 +5,44 @@
 Arcane is a modern Minecraft server platform designed as a high-performance alternative to Paper, Spigot, and Bukkit. It focuses on **visual, no-code plugin creation** and **true long-term universal plugin compatibility**.
 
 > **Current Status**: Foundation / Skeleton  
-> This repository now builds a real `arcane-server.jar`. The JAR starts and runs, but it is **not** a full Minecraft server yet (no protocol, no worlds, no clients). It demonstrates the project structure, API, and build system.
+> This repository builds a real `arcane-server.jar`. The JAR starts and runs, but it is **not** a full Minecraft server yet (no protocol, no worlds, no clients).
 
 ## Slogan
 **Arcane - Create Once, Play Forever.**
 
-## Building the Server JAR
-
-### Requirements
-- Java 17 or newer
-- Git
-
-### Build Steps
+## Building (Java 17 – Java 25 supported)
 
 ```bash
 git clone https://github.com/jd5064992-sketch/Arcane.git
 cd Arcane
 
-# If you have Gradle installed:
-gradlew build
+# Generate wrapper if needed
+gradle wrapper --gradle-version 9.9.4
 
-# Or on Windows:
-gradlew.bat build
+# Build
+./gradlew build          # Linux/macOS
+gradlew.bat build        # Windows
 ```
 
-After a successful build you will find the server JAR at:
+The server JAR will be at:
 
 ```
 server/build/libs/arcane-server-1.0.0-SNAPSHOT.jar
 ```
 
-### Running the Server
+Run it with:
 
 ```bash
 java -jar server/build/libs/arcane-server-1.0.0-SNAPSHOT.jar
 ```
 
-You should see the Arcane banner and startup messages. Press `Ctrl+C` to stop.
-
-> **Important**: This JAR does **not** accept Minecraft clients. It is a foundation for future development.
+See [BUILDING.md](BUILDING.md) for more details.
 
 ## Project Structure
 
 ```
 Arcane/
-├── api/                    # Stable public API (arcane-api)
+├── api/                    # Stable public API
 ├── server/                 # Server implementation + bootstrap
 ├── docs/                   # Architecture & design documents
 ├── examples/               # Example plugin
@@ -57,18 +50,9 @@ Arcane/
 └── settings.gradle.kts
 ```
 
-## Core Vision
+## Important Note
 
-- **Universal Plugin System**: Plugins built for Arcane 1.0 continue working on future versions.
-- **Visual Plugin Creator (Arcane Studio)**: Planned drag-and-drop editor (MCreator / Blueprints style).
-- **Resource Pack-Free Philosophy**: Prefer server-side presentation of custom content.
-- **Clean Developer API**: Stable, version-independent Java API.
-
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Plugin Format](docs/PLUGIN_FORMAT.md)
+This is a **skeleton**. It starts and shows the Arcane banner, but does **not** accept Minecraft clients or run gameplay.
 
 ## License
 

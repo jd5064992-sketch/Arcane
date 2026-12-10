@@ -1,39 +1,44 @@
 # Building Arcane
 
-## Quick Build (if you already have Gradle)
-
-```bash
-gradle build
-```
-
-The server JAR will be at:
-`server/build/libs/arcane-server-1.0.0-SNAPSHOT.jar`
-
-## Recommended: Generate the Gradle Wrapper
-
-If you don't have the `gradlew` scripts yet, run this once (requires Gradle installed):
-
-```bash
-gradle wrapper --gradle-version 8.10.2
-```
-
-Then you can use:
-
-```bash
-./gradlew build          # Linux / macOS
-gradlew.bat build        # Windows
-```
-
-## Run the Server
-
-```bash
-java -jar server/build/libs/arcane-server-1.0.0-SNAPSHOT.jar
-```
-
-You will see the Arcane banner and startup logs.  
-This is a **skeleton** server — it does not accept Minecraft clients.
-
 ## Requirements
 
-- Java 17+
-- Gradle 8.x (or use the wrapper once generated)
+- **Java 17 or newer** (Java 25 is fully supported)
+- Git
+
+## Recommended Way (Gradle Wrapper)
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/jd5064992-sketch/Arcane.git
+   cd Arcane
+   ```
+
+2. Generate / update the Gradle wrapper (only needed once if `gradlew` is missing):
+   ```bash
+   gradle wrapper --gradle-version 9.9.4
+   ```
+
+3. Build:
+   ```bash
+   ./gradlew build          # Linux / macOS
+   gradlew.bat build        # Windows
+   ```
+
+4. Run the server:
+   ```bash
+   java -jar server/build/libs/arcane-server-1.0.0-SNAPSHOT.jar
+   ```
+
+## If you get Java version errors
+
+This project now uses **Gradle 9.9.4**, which supports Java 25.
+
+Make sure you are using the wrapper (`./gradlew`) and not an old system-installed Gradle 8.x.
+
+## Output
+
+After a successful build the JAR is located at:
+
+```
+server/build/libs/arcane-server-1.0.0-SNAPSHOT.jar
+```
