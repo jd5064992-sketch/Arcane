@@ -1,14 +1,25 @@
-// Placeholder root build file for future multi-module Gradle setup
-// Modules planned: api, server, ual, adapters, plugin-loader, examples
-
 plugins {
-    // java
+    java
 }
 
 allprojects {
     group = "com.arcane"
     version = "1.0.0-SNAPSHOT"
+
+    repositories {
+        mavenCentral()
+    }
 }
 
-// This is a skeleton. Full Gradle multi-project configuration will be added
-// as implementation progresses.
+subprojects {
+    apply(plugin = "java")
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    tasks.withType<JavaCompile> {
+        options.encoding = "UTF-8"
+    }
+}
