@@ -1,0 +1,6 @@
+name: ExamplePlugin
+version: 1.0.0
+main: com.example.ExamplePlugin
+api-version: "1.0"
+authors: ["Arcane Team"]
+description: A simple example Arcane plugin demonstrating the basic structure.
